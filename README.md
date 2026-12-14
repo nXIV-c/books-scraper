@@ -30,6 +30,8 @@ python books_scraper.py
 
 `books_all.xlsx` with three columns: `Title`, `Price (GBP)`, `Rating` (1-5).
 
+![Sample output](docs/sample-output.png)
+
 ## Configuration
 
 Constants at the top of `books_scraper.py`:
