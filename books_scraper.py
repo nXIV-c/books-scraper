@@ -12,7 +12,7 @@ RATINGS = {"One": 1, "Two": 2, "Three": 3, "Four": 4, "Five": 5}
 PAGES = 50  # the site has 50 pages
 DELAY_SECONDS = 1  # be polite: pause between requests
 ATTEMPTS = 3  # tries per page before giving up
-
+EXPECTED_BOOKS = 1000  # the site lists 1,000 books
 
 def parse_card(card):
     """Return [title, price, rating] for one book card."""
@@ -50,20 +50,29 @@ def save_workbook(wb, ws):
     ws.column_dimensions["B"].width = 14
     ws.column_dimensions["C"].width = 10
     wb.save("books_all.xlsx")
-    print("Saved: books_all.xlsx, data rows:", ws.max_row - 1)
+        
+    rows = ws.max_row - 1
+    print("Saved: books_all.xlsx, data rows:", rows)
+    if rows != EXPECTED_BOOKS:
+        print(f"WARNING: expected {EXPECTED_BOOKS} books, got {rows}")
 
 
-wb = Workbook()
-ws = wb.active
-ws.title = "Books"
-ws.append(["Title", "Price (GBP)", "Rating"])
+def main():
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Books"
+    ws.append(["Title", "Price (GBP)", "Rating"])
 
-try:
-    for number in range(1, PAGES + 1):
-        cards = fetch_page(number)
-        print(f"Page {number}: found {len(cards)} books")
-        for card in cards:
-            ws.append(parse_card(card))
-        time.sleep(DELAY_SECONDS)
-finally:
-    save_workbook(wb, ws)  # runs even if an error happened above
+    try:
+        for number in range(1, PAGES + 1):
+            cards = fetch_page(number)
+            print(f"Page {number}: found {len(cards)} books")
+            for card in cards:
+                ws.append(parse_card(card))
+            time.sleep(DELAY_SECONDS)
+    finally:
+        save_workbook(wb, ws)  # runs even if an error happened above
+
+
+if __name__ == "__main__":
+    main()
