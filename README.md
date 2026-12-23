@@ -42,6 +42,15 @@ Constants at the top of `books_scraper.py`:
 | `DELAY_SECONDS` | Pause between requests | 1 |
 | `ATTEMPTS` | Tries per page before giving up | 3 |
 
+## Tests
+
+```bash
+pip install pytest
+python -m pytest -v
+```
+
+The tests check how one book card is parsed (title, price as a number, rating word converted to 1-5). They use a small HTML sample, so they need no network.
+
 ## Notes
 
 The target site exists for practicing web scraping. For any real website,
